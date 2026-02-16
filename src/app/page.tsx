@@ -14,10 +14,6 @@ export default function Home() {
           priority
         />
         
-        <nav className="flex gap-4">
-          <Link href="/">Home</Link>
-          <Link href="/blog">Blog</Link>
-        </nav>
       </main>
     </div>
   );
