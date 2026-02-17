@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { useFormContext } from '../context/FormContext'
+import MaskedSSNInput from './masked-input';
 
 const Screen5 = () => {
   const { formData, updateFormData } = useFormContext();
-  const [ssnInput, setSsnInput] = useState('');
 
   const handleAddressChange = (field: string, value: string) => {
     updateFormData({
@@ -14,20 +14,13 @@ const Screen5 = () => {
     });
   };
 
-  const handleSSNChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/\D/g, '').slice(0, 10);
-    setSsnInput(value);
-    updateFormData({ ssn: value });
+  const handleSSNChange = (value: string) => {
+    updateFormData({ ssn: value.replace(/\D/g, '') });
   };
+  
 
   const handleFireAlarmChange = (hasFireAlarm: boolean) => {
     updateFormData({ hasFireAlarm });
-  };
-
-  const formatSSNDisplay = (ssn: string) => {
-    if (ssn.length === 0) return '';
-    if (ssn.length <= 7) return ssn;
-    return `xxxx-xxx-${ssn.slice(-3)}`;
   };
 
   const showFireAlarmField = formData.address.state === 'FL';
@@ -111,14 +104,11 @@ const Screen5 = () => {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">SSN</label>
-          <input
-            type="text"
-            value={ssnInput.length <= 7 ? ssnInput : formatSSNDisplay(ssnInput)}
+          <MaskedSSNInput
+            value={formData.ssn ?? ""}
             onChange={handleSSNChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter 10 digits"
-            maxLength={10}
           />
+
         </div>
       </div>
     </div>
