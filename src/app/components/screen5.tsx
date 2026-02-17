@@ -26,9 +26,9 @@ const Screen5 = () => {
   const showFireAlarmField = formData.address.state === 'FL';
 
   return (
-    <div className='h-[500px] flex flex-col justify-center px-4'>
+    <div className='min-h-[500px] flex flex-col justify-center px-4 overflow-y-auto'>
       <h2 className="text-xl font-semibold mb-6 text-center">What is your address?</h2>
-      <div className="max-w-md mx-auto w-full space-y-4">
+      <div className="max-w-md mx-auto w-full space-y-4 pb-20">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Street</label>
           <input
