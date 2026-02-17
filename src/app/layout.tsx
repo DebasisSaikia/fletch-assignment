@@ -28,10 +28,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <nav className="flex gap-4">
-          <Link href="/">Home</Link>
-          <Link href="/blog">Blog</Link>
-        </nav>
+       
         {children}
       </body>
     </html>
